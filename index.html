@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For you, Erika</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Dancing+Script&family=Nunito+Sans&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fbe9f1;font:17px/1.75 'Nunito Sans',sans-serif;overflow:hidden}
+canvas#c{position:fixed;inset:0}h1,h2{font:500 clamp(2rem,8vw,3.4rem)/1.2 'Cormorant Garamond',serif;margin:0;text-shadow:0 0 18px #d63fa0}
+section{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:6vh 16px 90px;opacity:0;visibility:hidden;transition:.9s;overflow-y:auto}
+section.on{opacity:1;visibility:visible}
+button{font:inherit;color:inherit;background:#1a0b1cd0;border:1px solid #e779b5;border-radius:40px;padding:8px 22px;cursor:pointer;box-shadow:0 0 12px #a9308055}
+:focus-visible{outline:2px solid #ffd98a}
+.mid{justify-content:center;gap:24px}
+#bar{width:200px;height:3px;background:#321;}#bar i{display:block;height:100%;width:0;background:#ff8cc6;box-shadow:0 0 9px #ff8cc6;transition:.3s}
+#heart{width:min(60vw,260px);fill:none;stroke:#ff4fae;stroke-width:3;filter:drop-shadow(0 0 8px #ff4fae);stroke-dasharray:400;stroke-dashoffset:400}
+.on #heart{animation:draw 3s .5s forwards,beat 2s 3.5s infinite}@keyframes draw{to{stroke-dashoffset:0}}@keyframes beat{50%{transform:scale(1.05)}}
+#strip{position:relative;width:min(82vw,360px);margin:20px 0;flex:none;transform:translateY(60px);transition:1.6s}.on #strip{transform:none}#strip img{width:100%;display:block}
+#strip button{position:absolute;left:4.6%;width:88.4%;height:21.8%;border:0;border-radius:0;background:none;box-shadow:none}#strip button:hover,#strip button:focus{box-shadow:0 0 22px #ff79c0}
+#zoom{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:5}#zoom canvas{width:94vw;max-width:800px;box-shadow:0 0 30px #ff79c0;border:6px solid #fff}#zoom button{position:absolute;top:12px;right:12px}
+#env{width:min(86vw,360px);height:230px;border-radius:8px;background:linear-gradient(30deg,#3b1742 49.5%,#55235a 50%,#3b1742);position:relative;perspective:800px;flex:none}
+#flap{position:absolute;inset:0 0 45%;background:#6b2d6d;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.8s}.open #flap{transform:rotateX(180deg)}
+#seal{position:absolute;left:calc(50% - 34px);top:92px;width:68px;height:68px;padding:0;background:#a51d46;font-size:30px}
+#paper{display:none;max-width:640px;text-align:left;background:#fff6f4;color:#33202c;padding:32px 24px;border:1px solid #d98ab0;outline:5px double #d98ab0;outline-offset:-14px;animation:in 1.2s}
+@keyframes in{from{opacity:0;transform:translateY(30px)}}
+.sig{font:2rem 'Dancing Script',cursive;text-align:right;text-shadow:0 0 8px #ff9fce;clip-path:inset(0 100% 0 0);transition:clip-path 3s}.sig.w{clip-path:inset(0)}
+#teddy{position:fixed;left:10px;bottom:64px;width:42px;padding:0;border:0;background:none;box-shadow:none;opacity:.7;display:none}.wave{animation:hop .5s 3}@keyframes hop{50%{transform:translateY(-14px) rotate(-12deg)}}
+#msg{position:fixed;left:16px;bottom:120px;max-width:240px;background:#2a1029;padding:10px 14px;border-radius:14px;opacity:0;transition:.6s;pointer-events:none}
+nav{position:fixed;bottom:8px;left:0;right:0;display:none;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;z-index:4}nav button{padding:2px 10px;font-size:13px}nav input{width:70px;accent-color:#ff79c0}.dot{width:12px;height:12px;padding:0!important}.dot.on{background:#ff79c0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#heart{stroke-dashoffset:0}.sig{clip-path:none}}
+.fh{position:fixed;bottom:-20px;color:#ff8cc6;pointer-events:none;animation:up 9s linear forwards;z-index:3}@keyframes up{to{transform:translateY(-105vh);opacity:0}}
+canvas#c{transition:filter 1s}body.blur canvas#c{filter:blur(3px) brightness(.7)}.el{position:absolute;bottom:-14px;width:74px}.no3d:after{content:"🎄 🌸";position:fixed;top:40%;width:100%;text-align:center;font-size:4rem;z-index:-1}
+#strip{width:min(70vw,360px)}
+</style></head><body>
+<canvas id="c"></canvas>
+<section class="mid on" id="load"><div style="font-size:3rem">🌸</div><div>Wrapping your gift…</div><div id="bar"><i></i></div></section>
+<section class="s mid" id="open" style="cursor:pointer"><h2 style="margin-top:30vh">A little something I made for you.</h2><button>Click to Begin</button></section>
+<section class="s"><h1>Merry Christmas!</h1><button data-go="2">Open your present</button></section>
+<section class="s"><h2>This one’s yours</h2><button id="unwrap">Unwrap</button></section>
+<section class="s"><svg id="heart" viewBox="0 0 100 90"><path d="M50 82C-30 35 20-20 50 22C80-20 130 35 50 82Z"/></svg><button data-go="4">See our memory</button></section>
+<section class="s"><div><h2>A Little Memory of Us</h2>December 16, 2026</div><div id="strip"><img src="assets/strip.jpg" alt="Our four photo booth pictures with a red ribbon"></div><button data-go="5">There’s a letter for you</button></section>
+<section class="s" id="letter"><div id="env" style="margin:auto"><div id="flap"></div><button id="seal" aria-label="Open the letter">♥</button></div>
+<article id="paper">
+<p>Merry Christmas, Madam.</p>
+<p>I know Christmas is a time for giving, appreciating the people around us, and being grateful for the things we have. And honestly, one of the things I'm grateful for this year is getting the chance to know you.</p>
+<p>I never really expected things to turn out this way, pero somewhere along the way, you became someone I genuinely look forward to talking to and spending time with. The more I get to know you, the more I find myself appreciating the person you are. Hindi lang sa mga bagay na madaling hangaan, but even in the little details na baka hindi mo masyadong napapansin sa sarili mo. The way you express yourself, the things you're passionate about, how your mind works, your humor, your perspective, and even the sides of you that you don't always show to everyone. I find meaning in getting to know all those parts of you.</p>
+<p>I also want you to know na hindi ko tinitingnan yung pagiging closer natin as something I should take lightly. I know that getting to know someone means more than just enjoying the good moments. It also means being willing to understand them beyond what they choose to show, respecting their boundaries, listening when things aren't easy, and recognizing na they're their own person with their own pace and experiences. I don't expect you to have everything figured out, and I don't want you to feel like you have to be someone else just to be appreciated by me.</p>
+<p>I know we've been taking things slowly, and I genuinely value that. Ayokong madaliin kung ano man yung binubuo natin just because I'm certain about what I feel. I'd rather give this the time and intention it deserves. But I also don't want to keep my intentions to myself when I know there's something I genuinely want to pursue.</p>
+<p>Riri, I want to get to know you more, not just as someone I enjoy talking to, but as someone I'd like to intentionally pursue. I want to have the opportunity to show you my sincerity through my actions, to understand you better with time, and to make an effort that goes beyond occasional sweet words. I know that words can express intentions, pero actions are what give those words meaning. And that's the kind of effort I want to make.</p>
+<p>So, this Christmas, I want to ask you something na pinag-isipan ko talaga:</p>
+<p>Would you allow me to court you, Riri?</p>
+<p>I'm asking because I want to be clear about my intentions, not because I expect you to give me an answer just because it's Christmas. Gusto kong magkaroon ka ng time to think about it and answer honestly, whenever you're comfortable. I respect whatever pace you need, and I don't want this question to take away the comfort we've built with each other.</p>
+<p>Whatever your answer may be, I hope you understand na I'm asking because I see something worth pursuing in you. I don't know everything that the coming days will bring, but I know that I'd like the opportunity to get to know you more and make that effort with sincerity.</p>
+<p>Thank you for becoming one of the unexpected but meaningful parts of my year. I hope this Christmas brings you the kind of happiness, peace, and warmth that you deserve. And I hope that, in the coming year, you'll get to experience more moments that remind you how much there is to look forward to.</p>
+<p>Merry Christmas, Erika! I'm really glad I got to know you.</p>
+<div class="sig">With sincerity,<br>Ron.</div>
+<p style="text-align:center;margin-top:48px"><button data-go="6" style="color:#fff">Back to the tree</button></p></article></section>
+<section class="s"><div><h1>Merry Christmas, Erika.</h1><h2 style="font-size:1.5rem">I'm really glad we made these memories.</h2></div><button id="again">Experience Again</button></section>
+<div id="zoom"><canvas></canvas><button>Close</button></div>
+<button id="teddy" aria-label="A little bear"><svg viewBox="0 0 60 60" fill="#8b5434"><circle cx="17" cy="12" r="8"/><circle cx="43" cy="12" r="8"/><circle cx="30" cy="23" r="17"/><ellipse cx="30" cy="47" rx="15" ry="13"/><g fill="#1b0c08"><circle cx="24" cy="21" r="2"/><circle cx="36" cy="21" r="2"/><circle cx="30" cy="27" r="2.5"/></g></svg></button><div id="msg" role="status">Psst. You're someone worth making little things for. 💗</div>
+<nav><span id="dots"></span><button id="play">Pause</button><button id="mute">Mute</button><input id="vol" type="range" max="1" step=".05" value=".6" aria-label="Volume"><button id="lite">Lighter effects</button><button id="fx">Sounds on</button></nav>
+<audio id="bgm" src="assets/Glue%20Song.mp3" loop preload="auto"></audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="app.js"></script></body></html>
